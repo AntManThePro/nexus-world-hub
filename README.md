@@ -26,7 +26,7 @@ The front door of mynexus.world — a vertical DNA double helix spiraling like a
 | 09 | IoT Network Dashboard | https://iot-network-dashboard.netlify.app/ |
 | 10 | BREW.NEX•US | https://antmanthepro.github.io/brew-nexus/ |
 | 11 | Shake Lab | https://nexus-shake-lab.netlify.app/ |
-| 12 | My KEF | https://my-kef.netlify.app/ |
+| 12 | My KEF | https://my-nexperimental-kef.netlify.app/ |
 | 13 | NEX•US Archive v3.1 | https://nexus-archive-v3.netlify.app/ |
 | 14 | Hood Boss Ecosystem Hub | https://hood-boss-ecosystem-hub.netlify.app/ |
 | 15 | KJV Terminal Quiet | https://kjv-terminal-quiet.netlify.app/ |
