@@ -41,6 +41,17 @@
   footer{border-top:1px solid var(--border);margin-top:48px;padding-top:16px;color:var(--muted);font-size:12px}
   .fineprint{font-size:11px;color:var(--muted)}
   @media print{body{background:#fff;color:#000}header{background:#fff}h1,h2{color:#000} .shield,.egg{display:none}}
+
+.roe{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px;margin:16px 0}
+.roe label{display:block;color:var(--muted);margin:12px 0 4px;font-size:.9rem}
+.roe input,.roe textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--dark);border:1px solid var(--border);border-radius:6px;padding:9px}
+.roe .row{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+@media(min-width:860px){.roe .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.roe button{font:inherit;cursor:pointer;background:transparent;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:9px 14px;margin:8px 8px 0 0;min-height:44px}
+.roe button.primary{background:var(--green);color:#02120a;font-weight:700}
+.roe .gate{display:block;color:var(--text);margin:10px 0}.roe .gate input{width:auto;margin-right:8px}
+#roeVerdict{font-weight:700;margin:14px 0;color:var(--gold)}#roeVerdict.ready{color:var(--green)}
+@media print{.roe button{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
@@ -111,6 +122,8 @@
     <li><b>Evidence handling:</b> screenshots and logs go in the test folder only. Redact passwords, codes, tokens, and personal data before they go in a report.</li>
   </ul>
 
+  <div class="roe" id="roeWorksheet"><h3>ROE Worksheet — fill, gate, export</h3><p>No ROE, no test. All five gates must pass before Phase 0.</p><div class="row"><div><label>Window start</label><input type="datetime-local" id="roeStart"></div><div><label>Window stop</label><input type="datetime-local" id="roeEnd"></div></div><label>Test title</label><input id="roeTitle" placeholder="e.g. Duct staging access check"><label>System owner</label><input id="roeOwner" placeholder="Who owns it"><label>Written permission — where it lives</label><input id="roeAuth" placeholder="Doc / message / ticket reference"><label>Targets in scope, exactly</label><textarea id="roeTargets" rows="2" placeholder="Domains, repos, devices — one per line"></textarea><label>Out of scope, exactly</label><textarea id="roeOut" rows="2" placeholder="Employer/client systems, live data, other people"></textarea><label>Allowed actions</label><textarea id="roeAllowed" rows="2" placeholder="Read-only, role tests in staging…"></textarea><label>Not allowed</label><textarea id="roeNotAllowed" rows="2" placeholder="Destructive, DoS, password guessing, exfiltration…"></textarea><label>Stop conditions</label><textarea id="roeStop" rows="2" placeholder="Lockout, real data exposure, system down, out of scope"></textarea><label>Evidence handling</label><input id="roeEvidence" placeholder="Where screenshots/logs live; redaction rule"><label>Emergency / owner contact</label><input id="roeContact" placeholder="Name + how to reach them fast"><label class="gate"><input type="checkbox" id="gAuth">Written owner permission on file</label><label class="gate"><input type="checkbox" id="gScope">Scope in/out written exactly</label><label class="gate"><input type="checkbox" id="gWindow">Time window set, timezone noted</label><label class="gate"><input type="checkbox" id="gStop">Stop conditions agreed</label><label class="gate"><input type="checkbox" id="gBackup">Backup / rollback path exists</label><div id="roeVerdict">NOT READY — gates open.</div>
+<button class="primary" onclick="copyROE()">Copy ROE</button><button onclick="shareROE()">Share</button><button onclick="downloadROE()">Download .md</button><button onclick="window.print()">Print / PDF</button><button onclick="clearROE()">Clear</button></div>
   <h2 id="s4">4. The test, phase by phase</h2>
   <h3>Phase 0 — Inventory (passive only)</h3>
   <ul>
@@ -261,5 +274,30 @@ Retest result: Pass / Fail, date, checker:</pre>
     });
   })();
 </script>
-</body>
+
+<script>
+const ROE_IDS=['roeTitle','roeOwner','roeAuth','roeStart','roeEnd','roeTargets','roeOut','roeAllowed','roeNotAllowed','roeStop','roeEvidence','roeContact','gAuth','gScope','gWindow','gStop','gBackup'];
+function roeState(){const o={};ROE_IDS.forEach(id=>{const el=document.getElementById(id);o[id]=el.type==='checkbox'?el.checked:el.value;});return o;}
+function roeSave(){localStorage.setItem('nexus_roe_v1',JSON.stringify(roeState()));roeVerdict();}
+function roeVerdict(){const o=roeState();const gates=['gAuth','gScope','gWindow','gStop','gBackup'].filter(g=>o[g]).length;
+ const filled=['roeTargets','roeOut','roeAuth'].every(k=>String(o[k]).trim());
+ const el=document.getElementById('roeVerdict');const ready=gates===5&&filled;
+ el.textContent=ready?'READY — all gates pass. Phase 0 may begin inside the window.':'NOT READY — '+gates+'/5 gates'+(filled?'':', scope/permission fields incomplete')+'. No test yet.';
+ el.className=ready?'ready':'';return ready;}
+function roeText(){const o=roeState();return ['RULES OF ENGAGEMENT — '+(o.roeTitle||'Untitled test'),
+'Owner: '+(o.roeOwner||'—'),'Written permission: '+(o.roeAuth||'—'),
+'Window: '+(o.roeStart||'—')+' to '+(o.roeEnd||'—')+' ('+Intl.DateTimeFormat().resolvedOptions().timeZone+')','',
+'IN SCOPE:',o.roeTargets||'—','','OUT OF SCOPE:',o.roeOut||'—','',
+'ALLOWED:',o.roeAllowed||'—','','NOT ALLOWED:',o.roeNotAllowed||'—','',
+'STOP CONDITIONS:',o.roeStop||'—','','Evidence: '+(o.roeEvidence||'—'),
+'Emergency contact: '+(o.roeContact||'—'),'',
+'Gates: permission '+(o.gAuth?'✓':'✗')+' · scope '+(o.gScope?'✓':'✗')+' · window '+(o.gWindow?'✓':'✗')+' · stop '+(o.gStop?'✓':'✗')+' · backup '+(o.gBackup?'✓':'✗'),
+'Verdict: '+(roeVerdict()?'READY':'NOT READY')].join('\n');}
+async function copyROE(){try{await navigator.clipboard.writeText(roeText());alert('ROE copied.');}catch(e){prompt('Copy ROE:',roeText());}}
+async function shareROE(){if(navigator.share){try{await navigator.share({title:'Rules of Engagement',text:roeText()});return;}catch(e){}}copyROE();}
+function downloadROE(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([roeText()],{type:'text/markdown'}));a.download='roe-'+new Date().toISOString().slice(0,10)+'.md';a.click();}
+function clearROE(){if(!confirm('Clear the ROE worksheet?'))return;localStorage.removeItem('nexus_roe_v1');ROE_IDS.forEach(id=>{const el=document.getElementById(id);if(el.type==='checkbox')el.checked=false;else el.value='';});roeVerdict();}
+try{const saved=JSON.parse(localStorage.getItem('nexus_roe_v1')||'{}');ROE_IDS.forEach(id=>{const el=document.getElementById(id);if(id in saved){if(el.type==='checkbox')el.checked=!!saved[id];else el.value=saved[id];}el.addEventListener('input',roeSave);el.addEventListener('change',roeSave);});}catch(e){}
+roeVerdict();
+</script></body>
 </html>
