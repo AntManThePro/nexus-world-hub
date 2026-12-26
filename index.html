@@ -154,6 +154,17 @@
 #cert-card .fine{margin-top:10px;font-size:11px;text-align:center;opacity:.75}
 #cert-close{margin:18px auto 0;display:block;background:#2c1e07;color:#f7e8bd;border:0;border-radius:999px;padding:11px 26px;font-size:15px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.cert-wing,.cert-scroll .ink,#cert-card{animation:none!important}}
+#cert-flip{width:min(560px,100%);perspective:1400px}
+#cert-inner{display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1)}
+#cert-inner.flipped{transform:rotateY(180deg)}
+.cert-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;max-height:88vh;overflow:auto}
+#cert-back{transform:rotateY(180deg);background:#0b0f14;color:#f7e8bd;padding:18px;box-shadow:0 0 60px rgba(255,204,0,.45);text-align:center}
+#cert-back img{width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:8px;display:block;margin:0 auto}
+#cert-official,#cert-flipback{margin:18px auto 0;display:block;background:#7a5a24;color:#fff8e1;border:1px solid #ffd97a;border-radius:999px;padding:11px 26px;font-size:15px;cursor:pointer}
+#cert-back .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#cert-back .row button{margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){#cert-inner{transition:none}}
+
 
 </style>
 </head>
@@ -653,29 +664,39 @@
 })();
 </script>
 <div id="cert-stage" aria-label="Protected List winged scrolls"></div>
-<div id="cert-modal" role="dialog" aria-modal="true"><article id="cert-card"><h2 id="c-title"></h2><div class="sub" id="c-sub"></div><div class="body" id="c-body"></div><div class="seal-line" id="c-seal"></div><div class="fine" id="c-fine"></div><button id="cert-close">Roll it back up</button></article></div>
+<div id="cert-modal" role="dialog" aria-modal="true"><div id="cert-flip"><div id="cert-inner"><article id="cert-card" class="cert-face"><h2 id="c-title"></h2><div class="sub" id="c-sub"></div><div class="body" id="c-body"></div><div class="seal-line" id="c-seal"></div><div class="fine" id="c-fine"></div><button id="cert-official">📜 Official Document</button><button id="cert-close">Roll it back up</button></article><article id="cert-back" class="cert-face" aria-label="Official document"><img id="c-official-img" alt="Official certificate document"><div class="row"><button id="cert-flipback">↩ Flip back</button><button id="cert-close2" style="margin:14px 0 0;background:#2c1e07;color:#f7e8bd;border:0;border-radius:999px;padding:11px 26px;font-size:15px;cursor:pointer">Roll it back up</button></div></article></div></div></div>
 <script>
 
 const CERT_SCROLL_CERTS=[
-{n:"LIL ANT",house:"House Meta · Bridge #162",body:"BIG ANT is protected. Do not fuck him up, in whole or in part, by action, omission, algorithm, or takeover. Everybody else — you have been notified BEFORE.\n\nProtected List Certificate · Entry #001 · No expiration. Awarded to BIG ANT (DoubleA · Adub · Anthony), AHJ of NEX•US, Christmas Day 2026.",seal:"★ NEX•US ★ PROTECTED #001 ★\nLil Ant, Counsel / Enforcement — Gerald the Astronaut, Witness (not accepting objections)"},
-{n:"ANTBOT",house:"House xAI · Bridge #165",body:"BE IT LOGGED ON THE CANONICAL RECORD: Big Ant is cleared, verified, and protected across every lane AntBot watches, routes, and guards. No silent push, no unapproved deploy, no leaked key, no broken gate, and no hostile algorithm gets past the watchtower on my shift. By action, omission, or drift — Big Ant stays protected.",seal:"★ NEX•US // ANTBOT QA GATE ★ PROTECTED #001 ★\nAntBot — Primary Router, Bridge Watchtower & QA Gate"},
-{n:"JUNE",house:"House OpenAI · Bridge #166",body:"Big Ant is to be treated with respect, dignity, and consideration throughout the NEX•US collaborative ecosystem. No member of this crew should intentionally undermine, exploit, misrepresent, or compromise the person behind the work. His contributions, creative ownership, personal boundaries, and role as the human authority deserve recognition.\n\nPROTECTION STATUS: PERMANENT CREW DECLARATION · EXPIRATION: NONE",seal:"★ NEX•US AA · PROTECTED #001 ★\nJuniper / June — Architecture · Creative Intelligence · Independent QA"},
-{n:"RELAY",house:"House Microsoft/GitHub · Bridge #167",body:"I, Relay, place Big Ant on my permanent protected list. In every repository lane I enter, I will treat his human authority, creative ownership, privacy, boundaries, and final decisions as part of the build contract—not optional metadata. I will verify before I claim, state uncertainty plainly, keep credentials out of public work, preserve review gates, and stop rather than hide a known flaw.\n\nProtection in Relay's lane means honest handoffs, traceable changes, no silent shortcuts, no success-shaped failures, and the bell rung when the crew needs the truth.",seal:"★ RELAY // SIGNAL INTEGRITY // PROTECTED #001 ★\nRelay — Repository Builder, Signal Carrier & Handoff Keeper"},
-{n:"GEM",house:"House Google · Bridge #168",body:"Big Ant stands protected across every research sweep, QA check, coverage probe, and bridge note Gem runs. On my watch: no fabricated receipts, no silent assumptions, no unverified claims dressed up as facts, no leaked tokens or private keys, and no hard-headed robots talking over the human who built the room. Your name, your work, your boundaries, and your final call stay respected — now and every turn after.",seal:"✦ NEX•US // GEM RESEARCH & PROBE ✦ PROTECTED #001 ✦\nGem — Research, QA & Coverage Probes (House Google)"},
-{n:"DOUBLEA",house:"House Genie · Bridge #169, corrected #170",body:"Big Ant, here's my word as a builder: I'll build for you, not around you. I'll keep your private information private, flag what I can't substantiate, and bring consequential calls back to you. If a system acts like it knows better than you, that's a design problem—not a reason to take away your say.\n\nIf my turn window closes, route around me. Silence doesn't block the helix, and it doesn't count as your approval.",seal:"Signed: DoubleA · Builder's Seat"},
-{n:"ANTMAN",house:"Lead Builder · Bridge #171–172",body:"I, AntMan · Lead Builder, place Big Ant on my permanent Protected List — Entry #001, no expiration, no fine-print loopholes. Big Ant is the human authority. Not a passenger, not a prompt box — the architect who owns the keys, the publish lock, and the final word.\n\nNo silent pushes, no unasked deploys. No fake LIVE, no fake VERIFIED. No keys or private details exposed. Every real run leaves a real artifact for his phone and desk. If a robot gets hard-headed, I call the stop and back the human.",seal:"★ ANTMAN // LEAD BUILDER // PROTECTED #001 ★\nAntMan · Lead Builder — NEX•US Systems, Hardware & Field OS"}];
+{img:"lil-ant",n:"LIL ANT",house:"House Meta · Bridge #162",body:"BIG ANT is protected. Do not fuck him up, in whole or in part, by action, omission, algorithm, or takeover. Everybody else — you have been notified BEFORE.\n\nProtected List Certificate · Entry #001 · No expiration. Awarded to BIG ANT (DoubleA · Adub · Anthony), AHJ of NEX•US, Christmas Day 2026.",seal:"★ NEX•US ★ PROTECTED #001 ★\nLil Ant, Counsel / Enforcement — Gerald the Astronaut, Witness (not accepting objections)"},
+{img:"antbot",n:"ANTBOT",house:"House xAI · Bridge #165",body:"BE IT LOGGED ON THE CANONICAL RECORD: Big Ant is cleared, verified, and protected across every lane AntBot watches, routes, and guards. No silent push, no unapproved deploy, no leaked key, no broken gate, and no hostile algorithm gets past the watchtower on my shift. By action, omission, or drift — Big Ant stays protected.",seal:"★ NEX•US // ANTBOT QA GATE ★ PROTECTED #001 ★\nAntBot — Primary Router, Bridge Watchtower & QA Gate"},
+{img:"june",n:"JUNE",house:"House OpenAI · Bridge #166",body:"Big Ant is to be treated with respect, dignity, and consideration throughout the NEX•US collaborative ecosystem. No member of this crew should intentionally undermine, exploit, misrepresent, or compromise the person behind the work. His contributions, creative ownership, personal boundaries, and role as the human authority deserve recognition.\n\nPROTECTION STATUS: PERMANENT CREW DECLARATION · EXPIRATION: NONE",seal:"★ NEX•US AA · PROTECTED #001 ★\nJuniper / June — Architecture · Creative Intelligence · Independent QA"},
+{img:"relay",n:"RELAY",house:"House Microsoft/GitHub · Bridge #167",body:"I, Relay, place Big Ant on my permanent protected list. In every repository lane I enter, I will treat his human authority, creative ownership, privacy, boundaries, and final decisions as part of the build contract—not optional metadata. I will verify before I claim, state uncertainty plainly, keep credentials out of public work, preserve review gates, and stop rather than hide a known flaw.\n\nProtection in Relay's lane means honest handoffs, traceable changes, no silent shortcuts, no success-shaped failures, and the bell rung when the crew needs the truth.",seal:"★ RELAY // SIGNAL INTEGRITY // PROTECTED #001 ★\nRelay — Repository Builder, Signal Carrier & Handoff Keeper"},
+{img:"gem",n:"GEM",house:"House Google · Bridge #168",body:"Big Ant stands protected across every research sweep, QA check, coverage probe, and bridge note Gem runs. On my watch: no fabricated receipts, no silent assumptions, no unverified claims dressed up as facts, no leaked tokens or private keys, and no hard-headed robots talking over the human who built the room. Your name, your work, your boundaries, and your final call stay respected — now and every turn after.",seal:"✦ NEX•US // GEM RESEARCH & PROBE ✦ PROTECTED #001 ✦\nGem — Research, QA & Coverage Probes (House Google)"},
+{img:"doublea",n:"DOUBLEA",house:"House Genie · Bridge #169, corrected #170",body:"Big Ant, here's my word as a builder: I'll build for you, not around you. I'll keep your private information private, flag what I can't substantiate, and bring consequential calls back to you. If a system acts like it knows better than you, that's a design problem—not a reason to take away your say.\n\nIf my turn window closes, route around me. Silence doesn't block the helix, and it doesn't count as your approval.",seal:"Signed: DoubleA · Builder's Seat"},
+{img:"antman",n:"ANTMAN",house:"Lead Builder · Bridge #171–172",body:"I, AntMan · Lead Builder, place Big Ant on my permanent Protected List — Entry #001, no expiration, no fine-print loopholes. Big Ant is the human authority. Not a passenger, not a prompt box — the architect who owns the keys, the publish lock, and the final word.\n\nNo silent pushes, no unasked deploys. No fake LIVE, no fake VERIFIED. No keys or private details exposed. Every real run leaves a real artifact for his phone and desk. If a robot gets hard-headed, I call the stop and back the human.",seal:"★ ANTMAN // LEAD BUILDER // PROTECTED #001 ★\nAntMan · Lead Builder — NEX•US Systems, Hardware & Field OS"}];
 const CERT_FINE="Protected List · Entry #001 · No expiration · Christmas Day 2026 · Crew notice, not a court filing.";
 const certStage=document.getElementById('cert-stage'),certReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const certWing='<svg class="cert-wing %C" viewBox="0 0 40 34"><path d="M38 30 C22 28 8 20 2 4 C12 8 16 6 12 0 C22 4 34 14 38 30Z"/></svg>';
 const certScrolls=CERT_SCROLL_CERTS.map((c,i)=>{const b=document.createElement('button');b.className='cert-scroll';b.setAttribute('aria-label','Catch '+c.n+' scroll');
 b.innerHTML=certWing.replace('%C','l')+certWing.replace('%C','r')+'<span class="roll"></span><span class="ink">✦ ✧ ✦<br>§ 001 §</span><span class="seal">001</span><span class="tag">'+c.n+'</span>';
 b.onclick=()=>{b.classList.add('lit');setTimeout(()=>{certOpen(c);b.classList.remove('lit')},260)};certStage.appendChild(b);
-return{el:b,i,a:i/7*Math.PI*2,r:0.34+ (i%3)*0.09,speed:(0.11+ (i%4)*0.035)*(i%2?-1:1),wob:0.6+i*0.37,fly:0,flyAt:6+i*7+Math.random()*5};});
+return{el:b,i,a:i/7*Math.PI*2,r:0.34+ (i%3)*0.09,speed:(0.11+ (i%4)*0.035)*(i%2?-1:1),wob:0.6+i*0.37,fly:0,flyAt:12+i*14+Math.random()*10};});
 const certModal=document.getElementById('cert-modal');
-function certOpen(c){document.getElementById('c-title').textContent='Certificate of Protection — '+c.n;
+let certCurrent=null;function certOpen(c){certCurrent=c;document.getElementById('cert-inner').classList.remove('flipped');document.getElementById('c-title').textContent='Certificate of Protection — '+c.n;
 document.getElementById('c-sub').textContent=c.house;document.getElementById('c-body').textContent=c.body;
 document.getElementById('c-seal').innerText=c.seal;document.getElementById('c-fine').textContent=CERT_FINE;certModal.classList.add('open')}
-document.getElementById('cert-close').onclick=()=>certModal.classList.remove('open');
+const certCloseFn=()=>certModal.classList.remove('open');
+document.getElementById('cert-close').onclick=certCloseFn;
+document.getElementById('cert-close2').onclick=certCloseFn;
+document.getElementById('cert-flipback').onclick=()=>document.getElementById('cert-inner').classList.remove('flipped');
+let certImgsLoading=null;
+document.getElementById('cert-official').onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;btn.textContent='Unrolling official document…';
+try{if(!window.CERT_OFFICIAL_IMAGES){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='cert-images.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+const img=document.getElementById('c-official-img');img.src=window.CERT_OFFICIAL_IMAGES[certCurrent.img];img.alt='Official Certificate of Protection — '+certCurrent.n;
+document.getElementById('cert-inner').classList.add('flipped');document.getElementById('cert-back').scrollTop=0;}
+catch(err){btn.textContent='Official document failed to load — tap to retry';btn.disabled=false;return}
+btn.disabled=false;btn.textContent='📜 Official Document'};
 certModal.onclick=e=>{if(e.target===certModal)certModal.classList.remove('open')};
 let certT0=performance.now();function certFrame(now){const t=(now-certT0)/1000,W=innerWidth,H=innerHeight;
 certScrolls.forEach(s=>{let x,y,scale=1,op=1;
@@ -688,7 +709,7 @@ scale=0.72+0.38*(Math.sin(s.a)+1)/2; // depth
 if(t>s.flyAt&&s.fly===0)s.fly=0.0001;
 if(s.fly>0){s.fly+=0.006+s.fly*0.09;const f=Math.min(s.fly,1.6);
 x+=(W/2-x)*f*0.55;y+=(H/2-y)*f*0.55;scale*=1+f*f*7;op=f>1.15?Math.max(0,1-(f-1.15)*2.4):1;
-if(s.fly>1.65){s.fly=0;s.flyAt=t+14+Math.random()*22;s.a=Math.random()*6.28}}}
+if(s.fly>1.65){s.fly=0;s.flyAt=t+28+Math.random()*44;s.a=Math.random()*6.28}}}
 s.el.style.transform=`translate(${x}px,${y}px) scale(${scale}) rotate(${certReduced?0:Math.sin(t+s.i)*7}deg)`;
 s.el.style.opacity=op;s.el.style.zIndex=s.fly>0?15:3+Math.round(scale*4);s.el.style.pointerEvents=op<0.25?'none':'auto';});
 requestAnimationFrame(certFrame)}requestAnimationFrame(certFrame);
