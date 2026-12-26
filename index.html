@@ -237,7 +237,7 @@
 
 <section class="index-panel" id="archivePanel" aria-label="Unlocked archive of all builds">
   <div class="index-head">
-    <h2>THE IMMORTAL ARCHIVE — <span>ALL 28 BUILDS</span></h2>
+    <h2>THE IMMORTAL ARCHIVE — <span>ALL 29 BUILDS</span></h2>
     <button class="btn" id="closeArchive" style="flex:0 0 auto">Close ✕</button>
   </div>
   <p class="archive-intro">The full record, held just at bay until the word is spoken. Every build in the helix, grouped by where it stands — <b style="color:var(--gold)">starting</b>, <b style="color:var(--cyan)">finishing</b>, or <b style="color:var(--green)">completing</b> — with its rung, category and live link.</p>
@@ -281,13 +281,14 @@
     {name:"NEX•US Weaver",cat:"MAKER / LAB",desc:"Wire sensors into CPU/GPU/TPU lanes and watch simulated packets flow — kernel injection and a visual training loop.",url:"https://antmanthepro.github.io/nexus-weaver/"},
     {name:"NEX•US OSINT Command Center",cat:"SECURITY / OSINT",desc:"36 OSINT tools behind a desk-lock passphrase screen — opens locked, by design.",url:"https://antmanthepro.github.io/nexus-osint-command-center/"},
     {name:"NEX•US Treasure Cartographer",cat:"VAULT / OPEN SOURCE",desc:"43 open-source gems in 9 vaults on a neon treasure map — opens locked behind a crew treasure phrase.",url:"https://antmanthepro.github.io/nexus-treasure-cartographer/"},
-    {name:"MTP QA Standards",cat:"TRAINING / QA",desc:"MyTechPix photo and documentation QA standards, knowledge check, new-hire quiz, and printable truck card — quiz still building out, Q1 of 1–10.",url:"https://mtp-qa-standards.netlify.app/"}
+    {name:"MTP QA Standards",cat:"TRAINING / QA",desc:"MyTechPix photo and documentation QA standards, knowledge check, new-hire quiz, and printable truck card — quiz still building out, Q1 of 1–10.",url:"https://mtp-qa-standards.netlify.app/"},
+    {name:"Hood Boss KEC Training",cat:"TRAINING / FIELD",desc:"Hood Boss KEC Training System v12 — field training for kitchen exhaust cleaning techs, opening on Level 1 New Technician, with paths, modules, quizzes, checklists, and an exportable training record.",url:"https://hood-boss-kec-training.netlify.app/"}
   ];
   var COLORS=[0x00ff88,0x00e5ff,0xff2d95,0xffc832];
   var COLOR_NAMES=["NEX•US GREEN","NEX•US CYAN","NEX•US PINK","NEX•US GOLD"];
   var SECRET="IMMORTAL";
   // Where each build stands: STARTING / FINISHING / COMPLETING
-  var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING"];
+  var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING","COMPLETING"];
 
   /* ---------- The climb: 8 rungs from wherever you begin inside ---------- */
   var ghost=document.getElementById('ghostWord');
@@ -555,7 +556,7 @@
   var detail=document.getElementById('detail');
   function selectProject(i,show){
     selected=i; registerVisit(i); var p=PROJECTS[i];
-    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of 28 · '+COLOR_NAMES[i%4]+' node';
+    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of 29 · '+COLOR_NAMES[i%4]+' node';
     document.getElementById('dTitle').textContent=p.name;
     document.getElementById('dDesc').textContent=p.desc;
     document.getElementById('dCat').textContent=p.cat;
