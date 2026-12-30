@@ -237,7 +237,7 @@
 
 <section class="index-panel" id="archivePanel" aria-label="Unlocked archive of all builds">
   <div class="index-head">
-    <h2>THE IMMORTAL ARCHIVE — <span>ALL 30 BUILDS</span></h2>
+    <h2>THE IMMORTAL ARCHIVE — <span>ALL 34 BUILDS</span></h2>
     <button class="btn" id="closeArchive" style="flex:0 0 auto">Close ✕</button>
   </div>
   <p class="archive-intro">The full record, held just at bay until the word is spoken. Every build in the helix, grouped by where it stands — <b style="color:var(--gold)">starting</b>, <b style="color:var(--cyan)">finishing</b>, or <b style="color:var(--green)">completing</b> — with its rung, category and live link.</p>
@@ -283,13 +283,17 @@
     {name:"NEX•US Treasure Cartographer",cat:"VAULT / OPEN SOURCE",desc:"43 open-source gems in 9 vaults on a neon treasure map — opens locked behind a crew treasure phrase.",url:"https://antmanthepro.github.io/nexus-treasure-cartographer/"},
     {name:"MTP QA Standards",cat:"TRAINING / QA",desc:"MyTechPix photo and documentation QA standards, knowledge check, new-hire quiz, and printable truck card — quiz still building out, Q1 of 1–10.",url:"https://mtp-qa-standards.netlify.app/"},
     {name:"Hood Boss KEC Training",cat:"TRAINING / FIELD",desc:"Hood Boss KEC Training System v12 — field training for kitchen exhaust cleaning techs, opening on Level 1 New Technician, with paths, modules, quizzes, checklists, and an exportable training record.",url:"https://hood-boss-kec-training.netlify.app/"},
-    {name:"Hood Boss Technician Team Lead Path",cat:"TRAINING / LEADERSHIP",desc:"Technician-only Team Lead prep — briefing, interview practice, self-check, work-order workflow, and scenario trainer. No manager scoring, just the path to lead the crew.",url:"https://hb-team-leader.netlify.app/"}
+    {name:"Hood Boss Technician Team Lead Path",cat:"TRAINING / LEADERSHIP",desc:"Technician-only Team Lead prep — briefing, interview practice, self-check, work-order workflow, and scenario trainer. No manager scoring, just the path to lead the crew.",url:"https://hb-team-leader.netlify.app/"},
+    {name:"NEX•US Stealth Guardian",cat:"SECURITY / OPS",desc:"Daily_Ant EliteBook boot rescue console — six-check assessment, ordered sign-in rescue path, and a technician pack with timer, ticket fields, and copy-ready commands. Verdict comes from your taps, never canned; everything stays on your device.",url:"https://antmanthepro.github.io/nexus-stealth-guardian/"},
+    {name:"NEX•US Apps",cat:"TOOLS / SUITE",desc:"Five React tools that graduated out of the Playground and stand on their own: Cognitive, Truly Unruly, Artwork, Latency Cascade Simulator, and Architect. Tap a card, it opens live — artwork starts empty, Cognitive runs local, no cloud call.",url:"https://nexus-apps-doublea.netlify.app"},
+    {name:"NEX•US EDITOR",cat:"TOOLS / EDITOR",desc:"Our own real-time HTML editor — no upload, no account, no outside editor site. Open a file from your device, edit it, watch the preview update live, download it back; even runs multi-file apps like Eye with the pack loader. Your code never leaves the tab.",url:"https://antmanthepro.github.io/editor/"},
+    {name:"Hood Boss Service Manager OS v7",cat:"WORK / MANAGEMENT",desc:"The Buda leadership cockpit — mission board, coaching, crew visits, deficiencies, and the Truth Packet in one private OS. Opens behind Netlify team login, and editing stays locked until you unlock it — this one's for the crew, not the public.",url:"https://nexus-hood-boss-smos.netlify.app/"}
   ];
   var COLORS=[0x00ff88,0x00e5ff,0xff2d95,0xffc832];
   var COLOR_NAMES=["NEX•US GREEN","NEX•US CYAN","NEX•US PINK","NEX•US GOLD"];
   var SECRET="IMMORTAL";
   // Where each build stands: STARTING / FINISHING / COMPLETING
-  var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING","COMPLETING","COMPLETING"];
+  var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING","COMPLETING","COMPLETING","COMPLETING","FINISHING","FINISHING","COMPLETING"];
 
   /* ---------- The climb: 8 rungs from wherever you begin inside ---------- */
   var ghost=document.getElementById('ghostWord');
@@ -557,7 +561,7 @@
   var detail=document.getElementById('detail');
   function selectProject(i,show){
     selected=i; registerVisit(i); var p=PROJECTS[i];
-    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of 30 · '+COLOR_NAMES[i%4]+' node';
+    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of 34 · '+COLOR_NAMES[i%4]+' node';
     document.getElementById('dTitle').textContent=p.name;
     document.getElementById('dDesc').textContent=p.desc;
     document.getElementById('dCat').textContent=p.cat;
