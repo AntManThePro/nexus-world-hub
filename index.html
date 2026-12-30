@@ -237,7 +237,7 @@
 
 <section class="index-panel" id="archivePanel" aria-label="Unlocked archive of all builds">
   <div class="index-head">
-    <h2>THE IMMORTAL ARCHIVE — <span>ALL 38 BUILDS</span></h2>
+    <h2>THE IMMORTAL ARCHIVE — <span>ALL 42 BUILDS</span></h2>
     <button class="btn" id="closeArchive" style="flex:0 0 auto">Close ✕</button>
   </div>
   <p class="archive-intro">The full record, held just at bay until the word is spoken. Every build in the helix, grouped by where it stands — <b style="color:var(--gold)">starting</b>, <b style="color:var(--cyan)">finishing</b>, or <b style="color:var(--green)">completing</b> — with its rung, category and live link.</p>
@@ -291,13 +291,17 @@
     {name:"Hood Boss Team Lead OS",cat:"WORK / LEADERSHIP",desc:"Manager-side leadership selection OS — candidates, readiness matrix, structured interview scoring, field accountability and Control Tower approvals, local-first with JSON backup. Manager-only: opens behind Netlify team login, for the crew not the public.",url:"https://hb-team-lead-os.netlify.app/"},
     {name:"Hood Boss QA Brain Master Control",cat:"WORK / QA",desc:"Observer layer over QA operations — event ledger, job intelligence, pattern engine, escalation queue and synthesis from imported evidence packs. No live feeds, no canned scores. Manager-only: opens behind Netlify team login.",url:"https://qa-brain-master-control.netlify.app/"},
     {name:"Hood Boss Follow-up OS",cat:"WORK / CREWS",desc:"New-technician follow-up engine — hire-date clocks, Week 1/2/4 and Monthly gates, weighted rubric scoring, trajectory and verdict packets, printable and exportable. Starts empty, only your real crew. Manager-only: opens behind Netlify team login.",url:"https://hb-followups.netlify.app/"},
-    {name:"Hood Boss KEC Recruiting Hub",cat:"WORK / RECRUITING",desc:"Mobile-first recruiting hub — 30-second pitch, workflow, growth path and candidate quick form. Entries save on this device only, nothing sent to a server. Manager-only: opens behind Netlify team login.",url:"https://hood-boss-kec-recruiting-hub.netlify.app/"}
+    {name:"Hood Boss KEC Recruiting Hub",cat:"WORK / RECRUITING",desc:"Mobile-first recruiting hub — 30-second pitch, workflow, growth path and candidate quick form. Entries save on this device only, nothing sent to a server. Manager-only: opens behind Netlify team login.",url:"https://hood-boss-kec-recruiting-hub.netlify.app/"},
+    {name:"NEX•US Assurance Orchestrator",cat:"SYSTEMS / CONTROL",desc:"Live control plane — topology graph, mission runs, chaos test, auto-heal, hot-reload policy and crew dispatch with JSON export. Runs in the browser, no server.",url:"https://antmanthepro.github.io/nexus-assurance-orchestrator/"},
+    {name:"NEX•US Truth Packet",cat:"FIELD / EVIDENCE",desc:"Daily field packet — pin GPS, sketch the system, tag photo EXIF, export or print the packet. Everything stays on the device, nothing uploaded.",url:"https://antmanthepro.github.io/truth/"},
+    {name:"Team Profile Builder",cat:"TOOLS / TEAM",desc:"Build team profiles — role, responsibilities, communication style, strengths and struggles. Saves on this device only, import/export JSON. Starts empty, only your real people.",url:"https://antmanthepro.github.io/team-profiles/"},
+    {name:"Hood Boss Field Tech Playbook",cat:"WORK / FIELD",desc:"Field tech playbook v5 — the full job plate in the locked MyTechPix voice. Manager-only: opens behind Netlify team login, for the crew not the public.",url:"https://hb-field-playbook.netlify.app/"}
   ];
   var COLORS=[0x00ff88,0x00e5ff,0xff2d95,0xffc832];
   var COLOR_NAMES=["NEX•US GREEN","NEX•US CYAN","NEX•US PINK","NEX•US GOLD"];
   var SECRET="IMMORTAL";
   // Where each build stands: STARTING / FINISHING / COMPLETING
-  var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING","COMPLETING","COMPLETING","COMPLETING","FINISHING","FINISHING","COMPLETING","FINISHING","FINISHING","FINISHING","FINISHING"];
+  var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING","COMPLETING","COMPLETING","COMPLETING","FINISHING","FINISHING","COMPLETING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING"];
 
   /* ---------- The climb: 8 rungs from wherever you begin inside ---------- */
   var ghost=document.getElementById('ghostWord');
@@ -565,7 +569,7 @@
   var detail=document.getElementById('detail');
   function selectProject(i,show){
     selected=i; registerVisit(i); var p=PROJECTS[i];
-    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of 38 · '+COLOR_NAMES[i%4]+' node';
+    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of 42 · '+COLOR_NAMES[i%4]+' node';
     document.getElementById('dTitle').textContent=p.name;
     document.getElementById('dDesc').textContent=p.desc;
     document.getElementById('dCat').textContent=p.cat;
