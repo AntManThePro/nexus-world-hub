@@ -9,11 +9,12 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.json?v=2">
-<title>NEX•US World</title>
+<title>MYNEXUS — NEXUS WORLD HUB</title>
+<meta name="description" content="MYNEXUS — the NEXUS WORLD HUB. NEX•US builds for Nexperimental Users, living as rungs inside a DNA helix.">
 <style>
   :root{
     --bg:#020409; --panel:#070d16f2; --line:#1e3a4a;
-    --green:#00ff88; --cyan:#00e5ff; --pink:#ff2d95; --gold:#ffc832;
+    --green:#0afc88; --cyan:#60efff; --pink:#ff2d95; --gold:#ffc832;
     --text:#e8f6ff; --muted:#8fb3c7; --dim:#5a7a8d;
   }
   *{box-sizing:border-box}
@@ -126,6 +127,30 @@
     .dock{padding:8px}
   }
   @media(prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important} .ghost.show{animation:none;opacity:.55} }
+.brand h1{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:.06em;text-shadow:0 0 18px rgba(10,252,136,.45),0 1px 10px rgba(2,4,9,.95)}
+.brand .brand-sub{margin:4px 0 0;color:var(--cyan);font-family:ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(11px,2.6vw,15px);letter-spacing:.42em;text-transform:uppercase;text-shadow:0 0 14px rgba(96,239,255,.5),0 1px 8px rgba(2,4,9,.95)}
+.brand .brand-tag{margin:5px 0 0;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px rgba(2,4,9,.95)}
+@media(max-width:640px){.index-head h2{font-size:19px;line-height:1.25}#closeArchive{padding:9px 10px;font-size:11px}.brand .brand-tag{display:none}.brand .brand-sub{letter-spacing:.3em}}
+/* Archive — logo-matched living spine (preview layout Anthony approved) */
+.index-panel{background:radial-gradient(ellipse at 50% -10%,rgba(96,239,255,.10),transparent 55%),radial-gradient(ellipse at 50% 110%,rgba(10,252,136,.08),transparent 55%),#010306}
+.index-head h2{font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.05em}
+.archive-controls{max-width:820px;margin:16px auto 0;display:grid;gap:10px}
+.archive-controls input[type="text"]{width:100%;min-height:48px;font-size:16px;padding:12px 14px;background:#04140c;color:var(--green);border:1px solid var(--green);border-radius:10px;outline:none;box-shadow:0 0 18px rgba(10,252,136,.18) inset}
+.archive-controls input[type="text"]::placeholder{color:var(--dim)}
+.archive-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.archive-filters button{min-height:44px;padding:9px 14px;border:1px solid var(--line);background:#0a1622;color:var(--text);font:inherit;font-size:12px;letter-spacing:.1em;cursor:pointer;border-radius:999px}
+.archive-filters button[aria-pressed="true"]{background:var(--green);color:#00150a;border-color:var(--green);font-weight:900}
+.archive-showing{color:var(--muted);font-size:12px;letter-spacing:.1em;margin-left:auto}
+#archiveGroups{position:relative;max-width:820px;margin:8px auto 0;padding-left:26px}
+#archiveGroups::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:4px;border-radius:4px;background:repeating-linear-gradient(to bottom,var(--green) 0 14px,var(--cyan) 14px 28px);box-shadow:0 0 14px rgba(96,239,255,.55),0 0 22px rgba(10,252,136,.35);opacity:.85}
+#archiveGroups .phase-head{margin:26px 0 0}
+#archiveGroups .grid{max-width:none;margin:12px 0 0;grid-template-columns:1fr;gap:12px}
+#archiveGroups .card{position:relative;border-radius:12px;background:linear-gradient(160deg,#07111c,#04140c);box-shadow:0 0 0 1px rgba(96,239,255,.06),0 8px 24px rgba(0,0,0,.45)}
+#archiveGroups .card::before{content:"";position:absolute;left:-23px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+#archiveGroups .card:nth-child(even)::before{background:var(--green);box-shadow:0 0 12px var(--green)}
+.archive-empty{color:var(--muted);padding:18px 4px;font-size:13px}
+.archive-fine{max-width:820px;margin:30px auto 0;color:var(--dim);font-size:10px;line-height:1.7;letter-spacing:.04em}
+@media(min-width:900px){#archiveGroups{padding-left:0}#archiveGroups::before{left:50%;margin-left:-2px}#archiveGroups .grid{gap:16px}#archiveGroups .card{width:calc(50% - 34px)}#archiveGroups .card:nth-child(even){margin-left:auto}#archiveGroups .card::before{left:auto;right:-41px}#archiveGroups .card:nth-child(even)::before{right:auto;left:-41px}#archiveGroups .phase-head{text-align:center}}
 /* Protected List winged scrolls (Christmas Day 2026) */
 #cert-stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
 .cert-scroll{pointer-events:auto}
@@ -173,7 +198,9 @@
 
 <header class="topbar">
   <div class="brand">
-    <h1><span class="n">NEX•US</span> <span class="w">WORLD</span></h1>
+    <h1><span class="n">MYNEXUS</span></h1>
+    <p class="brand-sub">NEXUS WORLD HUB</p>
+    <p class="brand-tag">NEX•US · for Nexperimental Users · <span id="brandCount"></span> builds inside the helix</p>
   </div>
   <div class="live-badge"><span></span>LIVE</div>
 </header>
@@ -237,11 +264,16 @@
 
 <section class="index-panel" id="archivePanel" aria-label="Unlocked archive of all builds">
   <div class="index-head">
-    <h2>THE IMMORTAL ARCHIVE — <span>ALL 42 BUILDS</span></h2>
-    <button class="btn" id="closeArchive" style="flex:0 0 auto">Close ✕</button>
+    <h2>THE ARCHIVE — <span>ALL <span id="archiveTotal"></span> BUILDS</span></h2>
+    <button class="btn" id="closeArchive" style="flex:0 0 auto">← Back to the helix</button>
   </div>
   <p class="archive-intro">The full record, held just at bay until the word is spoken. Every build in the helix, grouped by where it stands — <b style="color:var(--gold)">starting</b>, <b style="color:var(--cyan)">finishing</b>, or <b style="color:var(--green)">completing</b> — with its rung, category and live link.</p>
+  <div class="archive-controls">
+    <input type="text" id="archiveSearch" placeholder="Search the archive…" aria-label="Search the archive" autocomplete="off">
+    <div class="archive-filters" id="archiveFilters" role="group" aria-label="Filter by phase"></div>
+  </div>
   <div id="archiveGroups"></div>
+  <p class="archive-fine">✦ The winged scrolls orbiting the helix carry the Protected List certificates — a crew notice, not a court filing; no houses were served. Easter egg, in fine print as promised: climb 8 rungs inside the helix and a word floats into view; speak it into Search the Helix and this archive opens. Nex.Us — built for Nexperimental Users.</p>
 </section>
 
 <div class="err" id="errBox"></div>
@@ -297,8 +329,8 @@
     {name:"Team Profile Builder",cat:"TOOLS / TEAM",desc:"Build team profiles — role, responsibilities, communication style, strengths and struggles. Saves on this device only, import/export JSON. Starts empty, only your real people.",url:"https://antmanthepro.github.io/team-profiles/"},
     {name:"Hood Boss Field Tech Playbook",cat:"WORK / FIELD",desc:"Field tech playbook v5 — the full job plate in the locked MyTechPix voice. Manager-only: opens behind Netlify team login, for the crew not the public.",url:"https://hb-field-playbook.netlify.app/"}
   ];
-  var COLORS=[0x00ff88,0x00e5ff,0xff2d95,0xffc832];
-  var COLOR_NAMES=["NEX•US GREEN","NEX•US CYAN","NEX•US PINK","NEX•US GOLD"];
+  var COLORS=[0x0afc88,0x60efff,0x0afc88,0x60efff,0xffc832,0x60efff,0x0afc88,0xff2d95];
+  var COLOR_NAMES=["NEX•US GREEN","NEX•US CYAN","NEX•US GREEN","NEX•US CYAN","NEX•US GOLD","NEX•US CYAN","NEX•US GREEN","NEX•US PINK"];
   var SECRET="IMMORTAL";
   // Where each build stands: STARTING / FINISHING / COMPLETING
   var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING","COMPLETING","COMPLETING","COMPLETING","FINISHING","FINISHING","COMPLETING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING"];
@@ -320,25 +352,54 @@
 
   /* ---------- Build the hidden archive (only reachable via the word) ---------- */
   var archiveGroups=document.getElementById('archiveGroups');
-  ["STARTING","FINISHING","COMPLETING"].forEach(function(phase){
-    var head=document.createElement('h3'); head.className='phase-head';
-    head.style.color=phase==="STARTING"?"var(--gold)":(phase==="FINISHING"?"var(--cyan)":"var(--green)");
-    head.textContent="◆ "+phase;
-    archiveGroups.appendChild(head);
-    var g=document.createElement('div'); g.className='grid';
-    PROJECTS.forEach(function(p,i){
-      if(PHASES[i]!==phase) return;
-      var c=document.createElement('div'); c.className='card';
-      c.innerHTML='<div class="num">RUNG '+String(i+1).padStart(2,'0')+' · '+COLOR_NAMES[i%4]+' · '+phase+'</div><h3></h3><p></p><span class="tag"></span><span class="status"></span><a class="open2" target="_blank" rel="noopener">OPEN ↗</a>';
-      c.querySelector('h3').textContent=p.name;
-      c.querySelector('p').textContent=p.desc;
-      c.querySelector('.tag').textContent=p.cat;
-      c.querySelector('.status').textContent=p.status?('◐ '+p.status):'● LIVE';
-      c.querySelector('.open2').href=p.url;
-      g.appendChild(c);
-    });
-    archiveGroups.appendChild(g);
+  var archiveState={phase:'ALL',query:''};
+  document.getElementById('archiveTotal').textContent=PROJECTS.length;
+  var brandCount=document.getElementById('brandCount'); if(brandCount) brandCount.textContent=PROJECTS.length;
+  var archiveFilters=document.getElementById('archiveFilters');
+  var showingEl=document.createElement('span'); showingEl.className='archive-showing'; showingEl.id='archiveShowing';
+  ['ALL','STARTING','FINISHING','COMPLETING'].forEach(function(phase){
+    var n=phase==='ALL'?PROJECTS.length:PHASES.filter(function(p){return p===phase;}).length;
+    var b=document.createElement('button'); b.type='button'; b.dataset.phase=phase;
+    b.textContent=(phase==='ALL'?'All':phase.charAt(0)+phase.slice(1).toLowerCase())+' '+n;
+    b.setAttribute('aria-pressed',phase==='ALL'?'true':'false');
+    b.addEventListener('click',function(){ archiveState.phase=phase;
+      archiveFilters.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.phase===phase?'true':'false');});
+      renderArchive(); });
+    archiveFilters.appendChild(b);
   });
+  archiveFilters.appendChild(showingEl);
+  document.getElementById('archiveSearch').addEventListener('input',function(e){ archiveState.query=e.target.value.trim().toLowerCase(); renderArchive(); });
+  function renderArchive(){
+    archiveGroups.innerHTML=''; var shown=0;
+    ["STARTING","FINISHING","COMPLETING"].forEach(function(phase){
+      if(archiveState.phase!=='ALL'&&archiveState.phase!==phase) return;
+      var matches=PROJECTS.map(function(p,i){return {p:p,i:i};}).filter(function(h){
+        if(PHASES[h.i]!==phase) return false;
+        if(!archiveState.query) return true;
+        return (h.p.name+' '+h.p.cat+' '+h.p.desc).toLowerCase().indexOf(archiveState.query)>-1;
+      });
+      if(!matches.length) return;
+      var head=document.createElement('h3'); head.className='phase-head';
+      head.style.color=phase==="STARTING"?"var(--gold)":(phase==="FINISHING"?"var(--cyan)":"var(--green)");
+      head.textContent="◆ "+phase+" · "+matches.length;
+      archiveGroups.appendChild(head);
+      var g=document.createElement('div'); g.className='grid';
+      matches.forEach(function(h){ var p=h.p,i=h.i; shown++;
+        var c=document.createElement('div'); c.className='card';
+        c.innerHTML='<div class="num">RUNG '+String(i+1).padStart(2,'0')+' · '+COLOR_NAMES[i%COLOR_NAMES.length]+' · '+phase+'</div><h3></h3><p></p><span class="tag"></span><span class="status"></span><a class="open2" target="_blank" rel="noopener">OPEN ↗</a>';
+        c.querySelector('h3').textContent=p.name;
+        c.querySelector('p').textContent=p.desc;
+        c.querySelector('.tag').textContent=p.cat;
+        c.querySelector('.status').textContent=p.status?('◐ '+p.status):'● LIVE';
+        c.querySelector('.open2').href=p.url;
+        g.appendChild(c);
+      });
+      archiveGroups.appendChild(g);
+    });
+    if(!shown){ var e=document.createElement('p'); e.className='archive-empty'; e.textContent='Nothing in the archive answers to that… yet.'; archiveGroups.appendChild(e); }
+    showingEl.textContent='Showing '+shown+' of '+PROJECTS.length;
+  }
+  renderArchive();
   var archivePanel=document.getElementById('archivePanel');
   function openArchive(){ archiveUnlocked=true; archivePanel.classList.add('show'); document.getElementById('openArchiveBtn').style.display='block'; }
   document.getElementById('closeArchive').addEventListener('click',function(){ archivePanel.classList.remove('show'); });
@@ -462,9 +523,9 @@
     }
     return new THREE.CatmullRomCurve3(pts);
   }
-  // Two backbone strands — tubes, green/cyan and pink/gold feel via emissive mats
-  var strandMatA=new THREE.MeshStandardMaterial({color:0x00ff88,emissive:0x00cc66,emissiveIntensity:0.55,roughness:0.25,metalness:0.1});
-  var strandMatB=new THREE.MeshStandardMaterial({color:0xff2d95,emissive:0xcc1166,emissiveIntensity:0.5,roughness:0.25,metalness:0.1});
+  // Two backbone strands — tubes glowing logo green + cyan, pink/gold kept as rung accents
+  var strandMatA=new THREE.MeshStandardMaterial({color:0x0afc88,emissive:0x00cc66,emissiveIntensity:0.55,roughness:0.25,metalness:0.1});
+  var strandMatB=new THREE.MeshStandardMaterial({color:0x60efff,emissive:0x1fb6d9,emissiveIntensity:0.5,roughness:0.25,metalness:0.1});
   helix.add(new THREE.Mesh(new THREE.TubeGeometry(strandCurve(0),140,0.09,8,false),strandMatA));
   helix.add(new THREE.Mesh(new THREE.TubeGeometry(strandCurve(1),140,0.09,8,false),strandMatB));
 
@@ -473,7 +534,7 @@
   var haloGeo=new THREE.SphereGeometry(0.68,20,14);
   for(var i=0;i<RUNGS;i++){
     var a=helixPoint(i,0), b=helixPoint(i,1);
-    var col=COLORS[i%4];
+    var col=COLORS[i%COLORS.length];
     // rung cylinder
     var dir=new THREE.Vector3().subVectors(b,a); var len=dir.length();
     var rung=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,len,8),
@@ -503,7 +564,7 @@
 
   // Central energy core — the inside you fly into
   var coreGeo=new THREE.CylinderGeometry(0.32,0.9,HEIGHT*0.96,20,1,true);
-  var coreMat=new THREE.MeshBasicMaterial({color:0x00e5ff,transparent:true,opacity:0.10,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+  var coreMat=new THREE.MeshBasicMaterial({color:0x60efff,transparent:true,opacity:0.10,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
   var core=new THREE.Mesh(coreGeo,coreMat); helix.add(core);
 
   // Spiral dust — tornado particles climbing the helix
@@ -569,13 +630,13 @@
   var detail=document.getElementById('detail');
   function selectProject(i,show){
     selected=i; registerVisit(i); var p=PROJECTS[i];
-    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of 42 · '+COLOR_NAMES[i%4]+' node';
+    document.getElementById('dKicker').textContent='Rung '+String(i+1).padStart(2,'0')+' of '+PROJECTS.length+' · '+COLOR_NAMES[i%COLOR_NAMES.length]+' node';
     document.getElementById('dTitle').textContent=p.name;
     document.getElementById('dDesc').textContent=p.desc;
     document.getElementById('dCat').textContent=p.cat;
     document.getElementById('dStatus').textContent=p.status?('◐ '+p.status):'● LIVE';
     var link=document.getElementById('dLink'); link.href=p.url;
-    detail.style.borderLeftColor='#'+new THREE.Color(COLORS[i%4]).getHexString();
+    detail.style.borderLeftColor='#'+new THREE.Color(COLORS[i%COLORS.length]).getHexString();
     if(show!==false){ detail.classList.add('show'); placeDetail(); }
     nodeMeshes.forEach(function(m){ if(m.userData.main){ var on=m.userData.index===i; m.scale.setScalar(on?1.55:1); } });
   }
