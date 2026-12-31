@@ -1,13 +1,13 @@
 # MYNEXUS — NEXUS WORLD HUB
 
-The front door of mynexus.world — a vertical DNA double helix spiraling like a tornado in space, with 42 NEXperimental builds as rungs inside it. Matched to the MYNEXUS logo: neon green wordmark, cyan NEXUS WORLD HUB subtitle, green/cyan helix strands with pink/gold kept as small rung accents. Nex.Us — built for Nexperimental Users.
+The front door of mynexus.world — a vertical DNA double helix spiraling like a tornado in space, with 45 NEXperimental builds as rungs inside it. Matched to the MYNEXUS logo: neon green wordmark, cyan NEXUS WORLD HUB subtitle, green/cyan helix strands with pink/gold kept as small rung accents. Nex.Us — built for Nexperimental Users.
 
 - Static single-file site (`index.html`), no build step, no backend.
 - Drag to spin, scroll / pinch to zoom, hold **Dive** (or hold the scene) to fly inside the helix.
 - Landing opens on the whole spiral, pulled back, with no project open — tap a node (or Step) to open its card. The control dock starts collapsed to a slim bar (**Hold to Dive In** + **Controls**); tap Controls to expand it, and it opens itself once you dive inside.
 - Inside, step up and down the rungs with **Step ▲ / Step ▼**, or tap a node to open its detail card with a live link.
 - There is no full menu on purpose. The dock has a **⌨ Search Helix** magical keyboard: type a project name and it flies you to that rung.
-- **Easter egg:** climb 8 rungs from wherever you start inside the helix (8th from the top and 8th from the bottom work too) and a faint word floats and spirals in and out of view. Type that word — **IMMORTAL** — into Search Helix and hit GO to open the **Immortal Archive**: all 42 builds in full detail, grouped by Starting / Finishing / Completing. The word is a hidden door for fun only, not security — anyone who reads the page can find it, so nothing private lives behind it.
+- **Easter egg:** climb 8 rungs from wherever you start inside the helix (8th from the top and 8th from the bottom work too) and a faint word floats and spirals in and out of view. Type that word — **IMMORTAL** — into Search Helix and hit GO to open the **Immortal Archive**: all 45 builds in full detail, grouped by Starting / Finishing / Completing. The word is a hidden door for fun only, not security — anyone who reads the page can find it, so nothing private lives behind it.
 - Custom domain: mynexus.world (see Netlify domain settings).
 - Icon: DNA double-helix mark cropped from the mynexus logo (left 864×864 of the logo, green/cyan helix on dark). Icon set: `favicon.ico` (48/32/16), `favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png` (180), `favicon-32.png`, `favicon-16.png`, plus `manifest.json` — all linked in `index.html` with `?v=2`. Source files live in `workspace/push/nexus-world-hub-icons/`.
 
