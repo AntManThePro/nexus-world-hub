@@ -81,7 +81,7 @@
   .card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
   .card .tag{display:inline-block;margin-top:10px;font-size:10px;letter-spacing:.14em;padding:4px 7px;border:1px solid var(--line)}
 
-  /* Floating clue word — earned by climbing 8 rungs inside */
+  /* overlay */
   .ghost{position:fixed;left:50%;top:40%;z-index:15;transform:translate(-50%,-50%);font-size:clamp(30px,7.5vw,68px);font-weight:900;letter-spacing:.34em;color:var(--cyan);opacity:0;pointer-events:none;text-shadow:0 0 26px var(--cyan),0 0 60px var(--green),0 2px 0 rgba(1,3,6,.85);white-space:nowrap;background:radial-gradient(ellipse at center,rgba(1,3,6,.85) 0%,rgba(1,3,6,.55) 55%,rgba(1,3,6,0) 78%);padding:.18em .5em;border-radius:12px}
   .ghost.show{animation:ghostSpiral 7s ease-in-out infinite}
   @keyframes ghostSpiral{
@@ -244,7 +244,7 @@
       <input type="range" id="zoomRange" min="0" max="100" value="12" aria-label="Zoom from outside the helix to inside it">
     </div>
   </div>
-  <p class="hint"><b>Drag</b> to spin · inside, drag up / down to look straight up / down · two fingers slide up / down to travel the whole helix · <b>Tap a node</b> to open it · <b>Hold Dive</b> to fly inside · <b>Step ▲ ▼</b> to climb the rungs once you're in — the 8th rung from wherever you start is hiding something faint. <b>⌨ Search Helix</b> jumps you to a project… or speaks a word, if you caught it. Colors: <span style="color:var(--green)">green</span> / <span style="color:var(--cyan)">cyan</span> / <span style="color:var(--pink)">pink</span> / <span style="color:var(--gold)">gold</span> — NEX•US only.</p>
+  <p class="hint"><b>Drag</b> to spin · inside, drag up / down to look straight up / down · two fingers slide up / down to travel the whole helix · <b>Tap a node</b> to open it · <b>Hold Dive</b> to fly inside · <b>Step ▲ ▼</b> to climb the rungs once you're in. <b>⌨ Search Helix</b> jumps you to a project. Colors: <span style="color:var(--green)">green</span> / <span style="color:var(--cyan)">cyan</span> / <span style="color:var(--pink)">pink</span> / <span style="color:var(--gold)">gold</span> — NEX•US only.</p>
   </div>
 </nav>
 
@@ -254,7 +254,7 @@
       <h2>⌨ SEARCH THE <span style="color:var(--green)">HELIX</span></h2>
       <button class="btn" id="closeSearch" style="flex:0 0 auto">Close ✕</button>
     </div>
-    <div class="kb-display" id="kbDisplay"><span class="ph">Type a project name — or the word you saw floating…</span></div>
+    <div class="kb-display" id="kbDisplay"><span class="ph">Type a project name…</span></div>
     <div class="kb-msg" id="kbMsg"></div>
     <div class="kb-results" id="kbResults"></div>
     <div class="kb-keys" id="kbKeys"></div>
@@ -267,13 +267,13 @@
     <h2>THE ARCHIVE — <span>ALL <span id="archiveTotal"></span> BUILDS</span></h2>
     <button class="btn" id="closeArchive" style="flex:0 0 auto">← Back to the helix</button>
   </div>
-  <p class="archive-intro">The full record, held just at bay until the word is spoken. Every build in the helix, grouped by where it stands — <b style="color:var(--gold)">starting</b>, <b style="color:var(--cyan)">finishing</b>, or <b style="color:var(--green)">completing</b> — with its rung, category and live link.</p>
+  <p class="archive-intro">The full record. Every build in the helix, grouped by where it stands — <b style="color:var(--gold)">starting</b>, <b style="color:var(--cyan)">finishing</b>, or <b style="color:var(--green)">completing</b> — with its rung, category and live link.</p>
   <div class="archive-controls">
     <input type="text" id="archiveSearch" placeholder="Search the archive…" aria-label="Search the archive" autocomplete="off">
     <div class="archive-filters" id="archiveFilters" role="group" aria-label="Filter by phase"></div>
   </div>
   <div id="archiveGroups"></div>
-  <p class="archive-fine">✦ The winged scrolls orbiting the helix carry the Protected List certificates — a crew notice, not a court filing; no houses were served. Easter egg, in fine print as promised: climb 8 rungs inside the helix and a word floats into view; speak it into Search the Helix and this archive opens. Nex.Us — built for Nexperimental Users.</p>
+  <p class="archive-fine">✦ The winged scrolls orbiting the helix carry the Protected List certificates — a crew notice, not a court filing; no houses were served. Nex.Us — built for Nexperimental Users.</p>
 </section>
 
 <div class="err" id="errBox"></div>
@@ -338,7 +338,7 @@
   // Where each build stands: STARTING / FINISHING / COMPLETING
   var PHASES=["COMPLETING","COMPLETING","FINISHING","COMPLETING","FINISHING","COMPLETING","COMPLETING","FINISHING","COMPLETING","STARTING","COMPLETING","FINISHING","FINISHING","FINISHING","COMPLETING","FINISHING","STARTING","STARTING","STARTING","FINISHING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","COMPLETING","FINISHING","COMPLETING","COMPLETING","COMPLETING","FINISHING","FINISHING","COMPLETING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING","FINISHING"];
 
-  /* ---------- The climb: 8 rungs from wherever you begin inside ---------- */
+  /* ---------- climb ---------- */
   var ghost=document.getElementById('ghostWord');
   var journey={active:false,origin:-1,last:-1,steps:0};
   var clueFound=false, wasInside=false, archiveUnlocked=false;
@@ -413,7 +413,7 @@
   var kbDisplay=document.getElementById('kbDisplay'), kbMsg=document.getElementById('kbMsg'), kbResults=document.getElementById('kbResults');
   var query='';
   function renderSearch(){
-    kbDisplay.innerHTML=query? '':'<span class="ph">Type a project name — or the word you saw floating…</span>';
+    kbDisplay.innerHTML=query? '':'<span class="ph">Type a project name…</span>';
     if(query) kbDisplay.textContent=query;
     kbResults.innerHTML=''; kbMsg.textContent='';
     if(query===SECRET){ kbMsg.textContent='✦ THE WORD IS SPOKEN — THE ARCHIVE OPENS ✦'; return; }
@@ -619,7 +619,7 @@
   }
   dockToggle.addEventListener('click',function(){ setDock(dockEl.classList.contains('collapsed')); });
 
-  /* Step up / down the rungs — the slow climb the clue counts */
+  /* Step up / down the rungs */
   function stepRung(dir){
     if(!journey.active) beginJourney();
     var base=selected>=0?selected:(dir>0?0:PROJECTS.length-1);
