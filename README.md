@@ -1,6 +1,6 @@
 # MYNEXUS — NEXUS WORLD HUB
 
-The front door of mynexus.world — a vertical DNA double helix spiraling like a tornado in space, with 45 NEXperimental builds as rungs inside it. Matched to the MYNEXUS logo: neon green wordmark, cyan NEXUS WORLD HUB subtitle, green/cyan helix strands with pink/gold kept as small rung accents. Nex.Us — built for Nexperimental Users.
+The front door of mynexus.world — a vertical DNA double helix spiraling like a tornado in space, with 50 NEXperimental builds as rungs inside it. Matched to the MYNEXUS logo: neon green wordmark, cyan NEXUS WORLD HUB subtitle, green/cyan helix strands with pink/gold kept as small rung accents. Nex.Us — built for Nexperimental Users.
 
 - Static single-file site (`index.html`), no build step, no backend.
 - Drag to spin, scroll / pinch to zoom, hold **Dive** (or hold the scene) to fly inside the helix.
@@ -10,7 +10,7 @@ The front door of mynexus.world — a vertical DNA double helix spiraling like a
 - Custom domain: mynexus.world (see Netlify domain settings).
 - Icon: DNA double-helix mark cropped from the mynexus logo (left 864×864 of the logo, green/cyan helix on dark). Icon set: `favicon.ico` (48/32/16), `favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png` (180), `favicon-32.png`, `favicon-16.png`, plus `manifest.json` — all linked in `index.html` with `?v=2`. Source files live in `workspace/push/nexus-world-hub-icons/`.
 
-## The 30 builds
+## The 50 builds
 
 | Rung | Build | Live link |
 | --- | --- | --- |
@@ -44,12 +44,32 @@ The front door of mynexus.world — a vertical DNA double helix spiraling like a
 | 28 | MTP QA Standards | https://mtp-qa-standards.netlify.app/ |
 | 29 | Hood Boss KEC Training | https://hood-boss-kec-training.netlify.app/ |
 | 30 | Hood Boss Technician Team Lead Path | https://hb-team-leader.netlify.app/ |
+| 31 | NEX•US Stealth Guardian | https://antmanthepro.github.io/nexus-stealth-guardian/ |
+| 32 | NEX•US Apps | https://nexus-apps-doublea.netlify.app |
+| 33 | NEX•US EDITOR | https://antmanthepro.github.io/editor/ |
+| 34 | Hood Boss Service Manager OS v7 | https://nexus-hood-boss-smos.netlify.app/ |
+| 35 | Hood Boss Team Lead OS | https://hb-team-lead-os.netlify.app/ |
+| 36 | Hood Boss QA Brain Master Control | https://qa-brain-master-control.netlify.app/ |
+| 37 | Hood Boss Follow-up OS | https://hb-followups.netlify.app/ |
+| 38 | Hood Boss KEC Recruiting Hub | https://hood-boss-kec-recruiting-hub.netlify.app/ |
+| 39 | NEX•US Assurance Orchestrator | https://antmanthepro.github.io/nexus-assurance-orchestrator/ |
+| 40 | NEX•US Truth Packet | https://antmanthepro.github.io/truth/ |
+| 41 | Team Profile Builder | https://antmanthepro.github.io/team-profiles/ |
+| 42 | Hood Boss Field Tech Playbook | https://hb-field-playbook.netlify.app/ |
+| 43 | Hood Boss Crew Performance Scorecard | https://scorecard-dashboard-hb.netlify.app/ |
+| 44 | Hood Boss KEC General Safety Meeting | https://hood-boss-monthly-meeting.netlify.app/ |
+| 45 | Hood Boss MyTechPix Guide for Techs | https://mytechpix-guide-for-techs.netlify.app/ |
+| 46 | OMNIBOOT v1 — Ventoy OS Intelligence | https://omniboot-ventoy.netlify.app/ |
+| 47 | NEX•US CoreMind v4 — Live Kernel System Monitor | https://antmanthepro.github.io/nexus-cortex/ |
+| 48 | NEX•US USB Label Designer | https://antmanthepro.github.io/usb-label/ |
+| 49 | NEX•US Treasure Codex | https://antmanthepro.github.io/nexus-treasure-codex/ |
+| 50 | GodMode Consciousness | https://antmanthepro.github.io/Ants_Ai_Conscious/ |
 
 Notes:
 
 - **Shake Lab is live v2.2, canonical.** v4 must NOT replace it — the honest upgrade is a merge, Anthony's call.
 - **RingForge v3 is MOCK BY DEFAULT, not live.** It says so on its own card.
 - The previous floating-panels hub is backed up at `workspace/push/nexus-world-hub-backup-2026-11-19/` (index.html + README.md, 2026-11-19).
-- Previous live hub listed Shake Lab but not BREW.NEX•US; the first DNA preview listed BREW.NEX•US but not Shake Lab. The live DNA hub has **both — now 30 builds with Rung 30.**
+- Previous live hub listed Shake Lab but not BREW.NEX•US; the first DNA preview listed BREW.NEX•US but not Shake Lab. The live DNA hub has **both — now 50 builds with Rung 50 (Dec 31 batch 46–50; Rung 48 USB Label Designer substituted for Truly Unruly, OMNIBOOT catalog Oct 2026 not boot-verified).**
 
 *Fine print, goofy edition: the helix is held together by a lot of late-night coffee.*
