@@ -1,6 +1,6 @@
 # MYNEXUS — NEXUS WORLD HUB
 
-The front door of mynexus.world — a vertical DNA double helix spiraling like a tornado in space, with 54 NEXperimental builds as rungs inside it. Matched to the MYNEXUS logo: neon green wordmark, cyan NEXUS WORLD HUB subtitle, green/cyan helix strands with pink/gold kept as small rung accents. Nex.Us — built for Nexperimental Users.
+The front door of mynexus.world — a vertical DNA double helix spiraling like a tornado in space, with 59 NEXperimental builds as rungs inside it. Matched to the MYNEXUS logo: neon green wordmark, cyan NEXUS WORLD HUB subtitle, green/cyan helix strands with pink/gold kept as small rung accents. Nex.Us — built for Nexperimental Users.
 
 - Static single-file site (`index.html`), no build step, no backend.
 - Drag to spin, scroll / pinch to zoom, hold **Dive** (or hold the scene) to fly inside the helix.
@@ -10,7 +10,7 @@ The front door of mynexus.world — a vertical DNA double helix spiraling like a
 - Custom domain: mynexus.world (see Netlify domain settings).
 - Icon: DNA double-helix mark cropped from the mynexus logo (left 864×864 of the logo, green/cyan helix on dark). Icon set: `favicon.ico` (48/32/16), `favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png` (180), `favicon-32.png`, `favicon-16.png`, plus `manifest.json` — all linked in `index.html` with `?v=2`. Source files live in `workspace/push/nexus-world-hub-icons/`.
 
-## The 54 builds
+## The 59 builds
 
 | Rung | Build | Live link |
 | --- | --- | --- |
@@ -68,12 +68,17 @@ The front door of mynexus.world — a vertical DNA double helix spiraling like a
 | 52 | Hood Boss HB-Q10 Field Proof | https://hb-cect-orientation.netlify.app/ |
 | 53 | Hood Boss New Hire Packet | https://hb-new-hire-packet.netlify.app/ |
 | 54 | NEX•US OPS Field Command v2.1 | https://nexus-ops-field-command-v21.netlify.app/ |
+| 55 | NEX•US OPS Singularity | https://antmanthepro.github.io/hb_team_lead/ |
+| 56 | Hood Boss KEC SHIELD | https://kecshield.netlify.app/ |
+| 57 | Hood Boss Cycle Gate | https://hb-cycle-gate.netlify.app/ |
+| 58 | Grand Marquis Notebooks | https://grand-marquis-notebooks.netlify.app/ |
+| 59 | Hood Boss QA Brain | https://hbqabrain.netlify.app/ |
 
 Notes:
 
 - **Shake Lab is live v2.2, canonical.** v4 must NOT replace it — the honest upgrade is a merge, Anthony's call.
 - **RingForge v3 is MOCK BY DEFAULT, not live.** It says so on its own card.
 - The previous floating-panels hub is backed up at `workspace/push/nexus-world-hub-backup-2026-11-19/` (index.html + README.md, 2026-11-19).
-- Previous live hub listed Shake Lab but not BREW.NEX•US; the first DNA preview listed BREW.NEX•US but not Shake Lab. The live DNA hub has **both — now 54 builds with Rung 54 (Dec 31 batches 46–50 and 51–54; Rungs 52–54 gated behind Netlify team login).**
+- Previous live hub listed Shake Lab but not BREW.NEX•US; the first DNA preview listed BREW.NEX•US but not Shake Lab. The live DNA hub has **both — now 59 builds with Rung 59 (Dec 31 batches 46–50, 51–54, 55–59; gated rungs behind Netlify team login).**
 
 *Fine print, goofy edition: the helix is held together by a lot of late-night coffee.*
